@@ -279,14 +279,7 @@ const Professionnels = () => {
             Nos tarifs sont établis sur-mesure en fonction de la surface, du type d'activité,
             et de la fréquence des passages souhaitée.
           </p>
-          <div className="bg-primary/10 rounded-xl p-8 mb-8">
-            <p className="text-2xl font-bold text-foreground mb-4">
-              À partir de 150€ HT / mois
-            </p>
-            <p className="text-muted-foreground">
-              ​     
-            </p>
-          </div>
+          
           <a href={phoneLink}>
             <Button variant="cta" size="xl">
               <Phone className="w-6 h-6" />
