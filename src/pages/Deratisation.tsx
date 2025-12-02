@@ -3,13 +3,10 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCallButton from "@/components/FloatingCallButton";
-
 const Deratisation = () => {
   const phoneNumber = "07 82 29 67 54";
   const phoneLink = "tel:0782296754";
-
-  return (
-    <div className="min-h-screen bg-background">
+  return <div className="min-h-screen bg-background">
       <Header />
 
       {/* Hero Section */}
@@ -123,10 +120,7 @@ const Deratisation = () => {
                 <h3 className="text-2xl font-bold text-card-foreground mb-3">
                   Rebouchage des Accès et Prévention
                 </h3>
-                <p className="text-muted-foreground">
-                  Colmatage professionnel des trous et fissures, pose de grilles anti-intrusion,
-                  conseils personnalisés pour éviter toute réinfestation. Garantie de résultat.
-                </p>
+                <p className="text-muted-foreground">Colmatage professionnel des trous et fissures, pose de grilles anti-intrusion, conseils personnalisés pour éviter toute réinfestation. </p>
               </div>
             </div>
           </div>
@@ -175,18 +169,10 @@ const Deratisation = () => {
             NOS GARANTIES
           </h2>
           <div className="space-y-4">
-            {[
-              "Sécurité totale pour vos enfants et animaux domestiques",
-              "Produits certifiés Biocides et conformes aux normes européennes",
-              "Discrétion absolue - Véhicules banalisés",
-              "Intervention rapide sous 24h en Île-de-France",
-              "Garantie de résultat avec contrat de suivi",
-            ].map((item, index) => (
-              <div key={index} className="flex items-center gap-4 bg-card rounded-lg p-4 shadow-card">
+            {["Sécurité totale pour vos enfants et animaux domestiques", "Produits certifiés Biocides et conformes aux normes européennes", "Discrétion absolue - Véhicules banalisés", "Intervention rapide sous 24h en Île-de-France", "Garantie de résultat avec contrat de suivi"].map((item, index) => <div key={index} className="flex items-center gap-4 bg-card rounded-lg p-4 shadow-card">
                 <CheckCircle className="w-6 h-6 text-primary flex-shrink-0" />
                 <span className="text-card-foreground font-medium">{item}</span>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
       </section>
@@ -210,8 +196,6 @@ const Deratisation = () => {
 
       <Footer />
       <FloatingCallButton />
-    </div>
-  );
+    </div>;
 };
-
 export default Deratisation;
