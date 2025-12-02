@@ -2,6 +2,7 @@ import { Phone, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
 import { useState } from "react";
+import logo from "@/assets/logo-hygiene-2000.png";
 
 const Header = () => {
   const phoneNumber = "07 82 29 67 54";
@@ -20,13 +21,8 @@ const Header = () => {
     <header className="sticky top-0 z-50 bg-background border-b border-border shadow-sm">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         {/* Logo */}
-        <NavLink to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-          <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
-            <svg className="w-7 h-7 text-primary-foreground" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
-            </svg>
-          </div>
-          <span className="text-2xl font-bold text-foreground">Hygiène 2000</span>
+        <NavLink to="/" className="flex items-center hover:opacity-80 transition-opacity">
+          <img src={logo} alt="Hygiène 2000 - Expert en dératisation et désinsectisation" className="h-16 w-auto" />
         </NavLink>
 
         {/* Desktop Navigation */}
