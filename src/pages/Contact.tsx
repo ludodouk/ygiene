@@ -249,7 +249,7 @@ const Contact = () => {
           <p className="text-xl text-muted-foreground mb-8">
             Nous intervenons dans toute l'Île-de-France :
           </p>
-          <div className="grid md:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-3 gap-4">
             {[
               "Paris (75)",
               "Hauts-de-Seine (92)",
@@ -259,6 +259,7 @@ const Contact = () => {
               "Yvelines (78)",
               "Essonne (91)",
               "Val-d'Oise (95)",
+              "Oise (60)",
             ].map((dept, index) => (
               <div key={index} className="bg-card rounded-lg shadow-card p-4">
                 <p className="font-bold text-card-foreground">{dept}</p>
