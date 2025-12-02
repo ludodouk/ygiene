@@ -284,7 +284,7 @@ const Professionnels = () => {
               À partir de 150€ HT / mois
             </p>
             <p className="text-muted-foreground">
-              Pour un petit établissement avec passages trimestriels. Devis personnalisé gratuit     
+              ​     
             </p>
           </div>
           <a href={phoneLink}>
