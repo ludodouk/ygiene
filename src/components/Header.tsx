@@ -14,6 +14,7 @@ const Header = () => {
     { to: "/services/deratisation", label: "Dératisation" },
     { to: "/services/desinsectisation", label: "Désinsectisation" },
     { to: "/pro", label: "Professionnels" },
+    { to: "/blog", label: "Blog" },
     { to: "/contact", label: "Contact" },
   ];
 
