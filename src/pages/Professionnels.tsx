@@ -3,13 +3,10 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCallButton from "@/components/FloatingCallButton";
-
 const Professionnels = () => {
   const phoneNumber = "07 82 29 67 54";
   const phoneLink = "tel:0782296754";
-
-  return (
-    <div className="min-h-screen bg-background">
+  return <div className="min-h-screen bg-background">
       <Header />
 
       {/* Hero Section */}
@@ -287,8 +284,7 @@ const Professionnels = () => {
               À partir de 150€ HT / mois
             </p>
             <p className="text-muted-foreground">
-              Pour un petit établissement avec passages trimestriels.
-              Devis personnalisé gratuit après audit de votre site.
+              Pour un petit établissement avec passages trimestriels. Devis personnalisé gratuit     
             </p>
           </div>
           <a href={phoneLink}>
@@ -351,8 +347,6 @@ const Professionnels = () => {
 
       <Footer />
       <FloatingCallButton />
-    </div>
-  );
+    </div>;
 };
-
 export default Professionnels;
