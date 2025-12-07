@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCallButton from "@/components/FloatingCallButton";
+import InterventionZones from "@/components/InterventionZones";
 import { useState } from "react";
 
 const Contact = () => {
@@ -240,34 +241,8 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Map ou Zone d'Intervention */}
-      <section className="py-20 px-4 bg-gray-section">
-        <div className="container mx-auto max-w-5xl text-center">
-          <h2 className="text-4xl font-black text-foreground mb-8">
-            ZONE D'INTERVENTION
-          </h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            Nous intervenons dans toute l'Île-de-France :
-          </p>
-          <div className="grid md:grid-cols-3 gap-4">
-            {[
-              "Paris (75)",
-              "Hauts-de-Seine (92)",
-              "Seine-Saint-Denis (93)",
-              "Val-de-Marne (94)",
-              "Seine-et-Marne (77)",
-              "Yvelines (78)",
-              "Essonne (91)",
-              "Val-d'Oise (95)",
-              "Oise (60)",
-            ].map((dept, index) => (
-              <div key={index} className="bg-card rounded-lg shadow-card p-4">
-                <p className="font-bold text-card-foreground">{dept}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Zone d'Intervention Interactive */}
+      <InterventionZones />
 
       <Footer />
       <FloatingCallButton />
