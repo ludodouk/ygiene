@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, User, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,6 +20,8 @@ const Contact = () => {
     email: "",
     nuisible: "",
     message: "",
+    clientType: "particulier" as "particulier" | "professionnel",
+    profession: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -31,6 +33,15 @@ const Contact = () => {
         variant: "destructive",
         title: "Erreur",
         description: "Veuillez remplir tous les champs obligatoires.",
+      });
+      return;
+    }
+
+    if (formData.clientType === "professionnel" && !formData.profession) {
+      toast({
+        variant: "destructive",
+        title: "Erreur",
+        description: "Veuillez indiquer votre profession.",
       });
       return;
     }
@@ -48,6 +59,8 @@ const Contact = () => {
       email: "",
       nuisible: "",
       message: "",
+      clientType: "particulier",
+      profession: "",
     });
   };
 
@@ -143,6 +156,55 @@ const Contact = () => {
                     </SelectContent>
                   </Select>
                 </div>
+
+                {/* Client Type Toggle */}
+                <div>
+                  <label className="block text-sm font-bold text-foreground mb-2">
+                    Vous êtes *
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleChange("clientType", "particulier")}
+                      className={`p-3 rounded-lg border-2 flex items-center justify-center gap-2 transition-all ${
+                        formData.clientType === "particulier"
+                          ? "border-primary bg-primary/10 text-primary font-bold"
+                          : "border-border hover:border-primary/50"
+                      }`}
+                    >
+                      <User className="w-4 h-4" />
+                      Particulier
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleChange("clientType", "professionnel")}
+                      className={`p-3 rounded-lg border-2 flex items-center justify-center gap-2 transition-all ${
+                        formData.clientType === "professionnel"
+                          ? "border-primary bg-primary/10 text-primary font-bold"
+                          : "border-border hover:border-primary/50"
+                      }`}
+                    >
+                      <Briefcase className="w-4 h-4" />
+                      Professionnel
+                    </button>
+                  </div>
+                </div>
+
+                {/* Profession field (only for professionals) */}
+                {formData.clientType === "professionnel" && (
+                  <div>
+                    <label className="block text-sm font-bold text-foreground mb-2">
+                      Votre profession *
+                    </label>
+                    <Input
+                      type="text"
+                      placeholder="Ex: Restaurant, Hôtel, Boulangerie, Syndic..."
+                      value={formData.profession}
+                      onChange={(e) => handleChange("profession", e.target.value)}
+                      required
+                    />
+                  </div>
+                )}
 
                 <div>
                   <label className="block text-sm font-bold text-foreground mb-2">
