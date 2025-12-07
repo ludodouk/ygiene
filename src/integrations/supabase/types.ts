@@ -21,8 +21,12 @@ export type Database = {
           content: string | null
           created_at: string
           excerpt: string
+          featured_image: string | null
+          focus_keyphrase: string | null
           id: string
+          meta_description: string | null
           published: boolean
+          seo_title: string | null
           slug: string
           title: string
           updated_at: string
@@ -33,8 +37,12 @@ export type Database = {
           content?: string | null
           created_at?: string
           excerpt: string
+          featured_image?: string | null
+          focus_keyphrase?: string | null
           id?: string
+          meta_description?: string | null
           published?: boolean
+          seo_title?: string | null
           slug: string
           title: string
           updated_at?: string
@@ -45,8 +53,12 @@ export type Database = {
           content?: string | null
           created_at?: string
           excerpt?: string
+          featured_image?: string | null
+          focus_keyphrase?: string | null
           id?: string
+          meta_description?: string | null
           published?: boolean
+          seo_title?: string | null
           slug?: string
           title?: string
           updated_at?: string
