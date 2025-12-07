@@ -1,19 +1,37 @@
-import { Phone, Mail, MapPin, Clock, User, Briefcase } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, User, Briefcase, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCallButton from "@/components/FloatingCallButton";
 import InterventionZones from "@/components/InterventionZones";
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
+
+const contactSchema = z.object({
+  name: z.string().trim().min(2, "Le nom doit contenir au moins 2 caractères").max(100, "Le nom est trop long"),
+  phone: z.string().trim().min(10, "Numéro de téléphone invalide").max(20, "Numéro de téléphone trop long"),
+  email: z.string().trim().email("Email invalide").max(255, "Email trop long").optional().or(z.literal("")),
+  nuisible: z.string().min(1, "Veuillez sélectionner un type de nuisible"),
+  message: z.string().max(2000, "Message trop long").optional(),
+  clientType: z.enum(["particulier", "professionnel"]),
+  profession: z.string().max(100, "Profession trop longue").optional(),
+  city: z.string().max(100, "Ville trop longue").optional(),
+  rgpdConsent: z.literal(true, { errorMap: () => ({ message: "Vous devez accepter la politique de confidentialité" }) }),
+});
+
+type ContactFormData = z.infer<typeof contactSchema>;
 
 const Contact = () => {
   const phoneNumber = "07 82 29 67 54";
   const phoneLink = "tel:0782296754";
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -22,22 +40,37 @@ const Contact = () => {
     message: "",
     clientType: "particulier" as "particulier" | "professionnel",
     profession: "",
+    city: "",
+    rgpdConsent: false,
   });
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrors({});
+
+    // Validation avec Zod
+    const validation = contactSchema.safeParse(formData);
     
-    // Validation simple
-    if (!formData.name || !formData.phone || !formData.nuisible) {
+    if (!validation.success) {
+      const fieldErrors: Record<string, string> = {};
+      validation.error.errors.forEach((err) => {
+        if (err.path[0]) {
+          fieldErrors[err.path[0] as string] = err.message;
+        }
+      });
+      setErrors(fieldErrors);
       toast({
         variant: "destructive",
-        title: "Erreur",
-        description: "Veuillez remplir tous les champs obligatoires.",
+        title: "Erreur de validation",
+        description: "Veuillez corriger les erreurs du formulaire.",
       });
       return;
     }
 
-    if (formData.clientType === "professionnel" && !formData.profession) {
+    // Validation métier supplémentaire
+    if (formData.clientType === "professionnel" && !formData.profession?.trim()) {
+      setErrors({ profession: "Veuillez indiquer votre profession" });
       toast({
         variant: "destructive",
         title: "Erreur",
@@ -46,26 +79,60 @@ const Contact = () => {
       return;
     }
 
-    // Simuler l'envoi
-    toast({
-      title: "Message envoyé !",
-      description: "Nous vous recontacterons dans les plus brefs délais.",
-    });
+    setIsSubmitting(true);
 
-    // Réinitialiser le formulaire
-    setFormData({
-      name: "",
-      phone: "",
-      email: "",
-      nuisible: "",
-      message: "",
-      clientType: "particulier",
-      profession: "",
-    });
+    try {
+      const { error } = await supabase.from("contact_requests").insert({
+        name: formData.name.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email?.trim() || null,
+        nuisible: formData.nuisible,
+        message: formData.message?.trim() || null,
+        client_type: formData.clientType,
+        profession: formData.profession?.trim() || null,
+        city: formData.city?.trim() || null,
+        source: "contact",
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      toast({
+        title: "Demande envoyée !",
+        description: "Nous vous recontacterons dans les plus brefs délais.",
+      });
+
+      // Réinitialiser le formulaire
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        nuisible: "",
+        message: "",
+        clientType: "particulier",
+        profession: "",
+        city: "",
+        rgpdConsent: false,
+      });
+    } catch (error) {
+      console.error("Erreur lors de l'envoi:", error);
+      toast({
+        variant: "destructive",
+        title: "Erreur",
+        description: "Une erreur est survenue. Veuillez réessayer ou nous appeler directement.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleChange = (field: string, value: string) => {
+  const handleChange = (field: string, value: string | boolean) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+    // Effacer l'erreur du champ modifié
+    if (errors[field]) {
+      setErrors(prev => ({ ...prev, [field]: "" }));
+    }
   };
 
   return (
@@ -108,8 +175,10 @@ const Contact = () => {
                     placeholder="Votre nom"
                     value={formData.name}
                     onChange={(e) => handleChange("name", e.target.value)}
-                    required
+                    className={errors.name ? "border-destructive" : ""}
+                    maxLength={100}
                   />
+                  {errors.name && <p className="text-sm text-destructive mt-1">{errors.name}</p>}
                 </div>
 
                 <div>
@@ -121,8 +190,10 @@ const Contact = () => {
                     placeholder="06 12 34 56 78"
                     value={formData.phone}
                     onChange={(e) => handleChange("phone", e.target.value)}
-                    required
+                    className={errors.phone ? "border-destructive" : ""}
+                    maxLength={20}
                   />
+                  {errors.phone && <p className="text-sm text-destructive mt-1">{errors.phone}</p>}
                 </div>
 
                 <div>
@@ -134,6 +205,22 @@ const Contact = () => {
                     placeholder="votre@email.com"
                     value={formData.email}
                     onChange={(e) => handleChange("email", e.target.value)}
+                    className={errors.email ? "border-destructive" : ""}
+                    maxLength={255}
+                  />
+                  {errors.email && <p className="text-sm text-destructive mt-1">{errors.email}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-foreground mb-2">
+                    Ville / Département
+                  </label>
+                  <Input
+                    type="text"
+                    placeholder="Ex: Paris 15e, Boulogne-Billancourt..."
+                    value={formData.city}
+                    onChange={(e) => handleChange("city", e.target.value)}
+                    maxLength={100}
                   />
                 </div>
 
@@ -142,7 +229,7 @@ const Contact = () => {
                     Type de nuisible *
                   </label>
                   <Select value={formData.nuisible} onValueChange={(value) => handleChange("nuisible", value)}>
-                    <SelectTrigger>
+                    <SelectTrigger className={errors.nuisible ? "border-destructive" : ""}>
                       <SelectValue placeholder="Sélectionnez..." />
                     </SelectTrigger>
                     <SelectContent>
@@ -155,6 +242,7 @@ const Contact = () => {
                       <SelectItem value="autres">Autres nuisibles</SelectItem>
                     </SelectContent>
                   </Select>
+                  {errors.nuisible && <p className="text-sm text-destructive mt-1">{errors.nuisible}</p>}
                 </div>
 
                 {/* Client Type Toggle */}
@@ -201,8 +289,10 @@ const Contact = () => {
                       placeholder="Ex: Restaurant, Hôtel, Boulangerie, Syndic..."
                       value={formData.profession}
                       onChange={(e) => handleChange("profession", e.target.value)}
-                      required
+                      className={errors.profession ? "border-destructive" : ""}
+                      maxLength={100}
                     />
+                    {errors.profession && <p className="text-sm text-destructive mt-1">{errors.profession}</p>}
                   </div>
                 )}
 
@@ -215,11 +305,43 @@ const Contact = () => {
                     rows={5}
                     value={formData.message}
                     onChange={(e) => handleChange("message", e.target.value)}
+                    maxLength={2000}
                   />
                 </div>
 
-                <Button type="submit" variant="cta" size="lg" className="w-full">
-                  ENVOYER MA DEMANDE
+                {/* RGPD Consent */}
+                <div className="bg-muted/50 rounded-lg p-4 border border-border">
+                  <div className="flex items-start gap-3">
+                    <Checkbox
+                      id="rgpdConsent"
+                      checked={formData.rgpdConsent}
+                      onCheckedChange={(checked) => handleChange("rgpdConsent", checked as boolean)}
+                      className={errors.rgpdConsent ? "border-destructive" : ""}
+                    />
+                    <div className="flex-1">
+                      <label htmlFor="rgpdConsent" className="text-sm text-foreground cursor-pointer">
+                        J'accepte que mes données personnelles soient collectées et traitées par Hygiène 2000 
+                        dans le but de répondre à ma demande de devis. *
+                      </label>
+                      <p className="text-xs text-muted-foreground mt-2 flex items-start gap-1">
+                        <Shield className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                        Conformément au RGPD, vos données sont conservées pendant 3 ans maximum et ne sont 
+                        jamais transmises à des tiers. Vous pouvez exercer vos droits d'accès, de rectification 
+                        et de suppression en nous contactant.
+                      </p>
+                    </div>
+                  </div>
+                  {errors.rgpdConsent && <p className="text-sm text-destructive mt-2">{errors.rgpdConsent}</p>}
+                </div>
+
+                <Button 
+                  type="submit" 
+                  variant="cta" 
+                  size="lg" 
+                  className="w-full"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "ENVOI EN COURS..." : "ENVOYER MA DEMANDE"}
                 </Button>
 
                 <p className="text-sm text-muted-foreground text-center">
