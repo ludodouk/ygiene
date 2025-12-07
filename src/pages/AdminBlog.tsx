@@ -14,7 +14,7 @@ import RichTextEditor from "@/components/blog/RichTextEditor";
 import SeoFields from "@/components/blog/SeoFields";
 import SeoAnalyzer from "@/components/blog/SeoAnalyzer";
 import ImageUploader from "@/components/blog/ImageUploader";
-import { Plus, Edit, Trash2, LogOut, FileText, Search, Image } from "lucide-react";
+import { Plus, Edit, Trash2, LogOut, FileText, ShieldAlert } from "lucide-react";
 
 interface BlogPost {
   id: string;
@@ -36,6 +36,9 @@ const AdminBlog = () => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [isEditing, setIsEditing] = useState(false);
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [checkingRole, setCheckingRole] = useState(true);
   const [formData, setFormData] = useState({
     title: "",
     excerpt: "",
@@ -55,22 +58,57 @@ const AdminBlog = () => {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
+        setLoading(false);
         if (!session?.user) {
+          setIsAdmin(false);
+          setCheckingRole(false);
           navigate("/auth");
+        } else {
+          setTimeout(() => {
+            checkAdminRole(session.user.id);
+          }, 0);
         }
       }
     );
 
     supabase.auth.getSession().then(({ data: { session } }) => {
+      setLoading(false);
       if (!session?.user) {
+        setCheckingRole(false);
         navigate("/auth");
       } else {
-        fetchPosts();
+        checkAdminRole(session.user.id);
       }
     });
 
     return () => subscription.unsubscribe();
   }, [navigate]);
+
+  const checkAdminRole = async (userId: string) => {
+    try {
+      const { data, error } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userId)
+        .eq('role', 'admin')
+        .maybeSingle();
+
+      if (error) {
+        console.error('Error checking admin role:', error);
+        setIsAdmin(false);
+      } else {
+        setIsAdmin(!!data);
+        if (data) {
+          fetchPosts();
+        }
+      }
+    } catch (error) {
+      console.error('Error checking admin role:', error);
+      setIsAdmin(false);
+    } finally {
+      setCheckingRole(false);
+    }
+  };
 
   const fetchPosts = async () => {
     const { data, error } = await supabase
@@ -198,6 +236,35 @@ const AdminBlog = () => {
     div.innerHTML = html;
     return div.textContent || div.innerText || '';
   };
+
+  if (loading || checkingRole) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p>Chargement...</p>
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow flex items-center justify-center bg-muted/30">
+          <div className="text-center p-8 max-w-md">
+            <ShieldAlert className="h-16 w-16 text-destructive mx-auto mb-4" />
+            <h1 className="text-2xl font-bold mb-2">Accès refusé</h1>
+            <p className="text-muted-foreground mb-4">
+              Vous n'avez pas les droits d'administration pour accéder à cette page.
+            </p>
+            <Button onClick={() => navigate('/')}>
+              Retour à l'accueil
+            </Button>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
