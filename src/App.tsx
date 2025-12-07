@@ -9,6 +9,8 @@ import Desinsectisation from "./pages/Desinsectisation";
 import Professionnels from "./pages/Professionnels";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
+import Auth from "./pages/Auth";
+import AdminBlog from "./pages/AdminBlog";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -25,6 +27,8 @@ const App = () => (
           <Route path="/services/desinsectisation" element={<Desinsectisation />} />
           <Route path="/pro" element={<Professionnels />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/admin/blog" element={<AdminBlog />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
