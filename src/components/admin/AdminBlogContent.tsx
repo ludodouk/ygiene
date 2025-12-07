@@ -1,0 +1,385 @@
+import { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/hooks/use-toast";
+import RichTextEditor from "@/components/blog/RichTextEditor";
+import SeoFields from "@/components/blog/SeoFields";
+import SeoAnalyzer from "@/components/blog/SeoAnalyzer";
+import ImageUploader from "@/components/blog/ImageUploader";
+import { Plus, Edit, Trash2, FileText } from "lucide-react";
+
+interface BlogPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string | null;
+  category: string;
+  slug: string;
+  author: string;
+  published: boolean;
+  created_at: string;
+  seo_title: string | null;
+  meta_description: string | null;
+  focus_keyphrase: string | null;
+  featured_image: string | null;
+}
+
+const AdminBlogContent = () => {
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
+  const [formData, setFormData] = useState({
+    title: "",
+    excerpt: "",
+    content: "",
+    category: "",
+    slug: "",
+    author: "Hygiène 2000",
+    published: false,
+    seo_title: "",
+    meta_description: "",
+    focus_keyphrase: "",
+    featured_image: ""
+  });
+  const { toast } = useToast();
+
+  useEffect(() => {
+    fetchPosts();
+  }, []);
+
+  const fetchPosts = async () => {
+    const { data, error } = await supabase
+      .from("blog_posts")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      toast({ variant: "destructive", title: "Erreur", description: error.message });
+    } else {
+      setPosts(data || []);
+    }
+  };
+
+  const generateSlug = (title: string) => {
+    return title
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const slug = formData.slug || generateSlug(formData.title);
+    const postData = { 
+      ...formData, 
+      slug,
+      seo_title: formData.seo_title || null,
+      meta_description: formData.meta_description || null,
+      focus_keyphrase: formData.focus_keyphrase || null,
+      featured_image: formData.featured_image || null
+    };
+
+    if (editingPost) {
+      const { error } = await supabase
+        .from("blog_posts")
+        .update(postData)
+        .eq("id", editingPost.id);
+
+      if (error) {
+        toast({ variant: "destructive", title: "Erreur", description: error.message });
+      } else {
+        toast({ title: "Succès", description: "Article modifié" });
+        resetForm();
+        fetchPosts();
+      }
+    } else {
+      const { error } = await supabase
+        .from("blog_posts")
+        .insert([postData]);
+
+      if (error) {
+        toast({ variant: "destructive", title: "Erreur", description: error.message });
+      } else {
+        toast({ title: "Succès", description: "Article créé" });
+        resetForm();
+        fetchPosts();
+      }
+    }
+  };
+
+  const handleEdit = (post: BlogPost) => {
+    setEditingPost(post);
+    setFormData({
+      title: post.title,
+      excerpt: post.excerpt,
+      content: post.content || "",
+      category: post.category,
+      slug: post.slug,
+      author: post.author,
+      published: post.published,
+      seo_title: post.seo_title || "",
+      meta_description: post.meta_description || "",
+      focus_keyphrase: post.focus_keyphrase || "",
+      featured_image: post.featured_image || ""
+    });
+    setIsEditing(true);
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("Supprimer cet article ?")) return;
+
+    const { error } = await supabase
+      .from("blog_posts")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      toast({ variant: "destructive", title: "Erreur", description: error.message });
+    } else {
+      toast({ title: "Succès", description: "Article supprimé" });
+      fetchPosts();
+    }
+  };
+
+  const resetForm = () => {
+    setIsEditing(false);
+    setEditingPost(null);
+    setFormData({
+      title: "",
+      excerpt: "",
+      content: "",
+      category: "",
+      slug: "",
+      author: "Hygiène 2000",
+      published: false,
+      seo_title: "",
+      meta_description: "",
+      focus_keyphrase: "",
+      featured_image: ""
+    });
+  };
+
+  const getPlainTextContent = (html: string) => {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    return div.textContent || div.innerText || '';
+  };
+
+  return (
+    <div>
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-xl font-semibold">Gestion des articles</h2>
+        {!isEditing && (
+          <Button onClick={() => setIsEditing(true)}>
+            <Plus className="w-4 h-4 mr-2" /> Nouvel article
+          </Button>
+        )}
+      </div>
+
+      {isEditing ? (
+        <form onSubmit={handleSubmit}>
+          <div className="grid lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 space-y-6">
+              <div className="bg-card rounded-xl shadow-card p-6 border-t-4 border-primary">
+                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                  <FileText className="w-5 h-5" />
+                  {editingPost ? "Modifier l'article" : "Nouvel article"}
+                </h3>
+                
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="title">Titre de l'article</Label>
+                    <Input
+                      id="title"
+                      value={formData.title}
+                      onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                      required
+                      placeholder="Titre accrocheur de votre article"
+                      className="text-lg"
+                    />
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="category">Catégorie</Label>
+                      <Input
+                        id="category"
+                        value={formData.category}
+                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                        required
+                        placeholder="Ex: Dératisation, Désinsectisation..."
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="author">Auteur</Label>
+                      <Input
+                        id="author"
+                        value={formData.author}
+                        onChange={(e) => setFormData({ ...formData, author: e.target.value })}
+                        required
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="excerpt">Extrait / Résumé</Label>
+                    <Textarea
+                      id="excerpt"
+                      value={formData.excerpt}
+                      onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
+                      required
+                      rows={2}
+                      placeholder="Court résumé de l'article (affiché dans les listes)"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-card rounded-xl shadow-card p-6">
+                <Tabs defaultValue="editor" className="w-full">
+                  <TabsList className="mb-4">
+                    <TabsTrigger value="editor" className="flex items-center gap-2">
+                      <FileText className="w-4 h-4" />
+                      Éditeur
+                    </TabsTrigger>
+                    <TabsTrigger value="html" className="flex items-center gap-2">
+                      Code HTML
+                    </TabsTrigger>
+                  </TabsList>
+                  
+                  <TabsContent value="editor">
+                    <Label className="mb-2 block">Contenu de l'article</Label>
+                    <RichTextEditor
+                      content={formData.content}
+                      onChange={(content) => setFormData({ ...formData, content })}
+                    />
+                  </TabsContent>
+                  
+                  <TabsContent value="html">
+                    <Label className="mb-2 block">Code HTML</Label>
+                    <Textarea
+                      value={formData.content}
+                      onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                      rows={15}
+                      className="font-mono text-sm"
+                      placeholder="<p>Votre contenu HTML...</p>"
+                    />
+                  </TabsContent>
+                </Tabs>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="bg-card rounded-xl shadow-card p-4 border-t-4 border-primary">
+                <h3 className="font-semibold mb-4">Publication</h3>
+                <div className="flex items-center justify-between mb-4">
+                  <Label htmlFor="published">Publier l'article</Label>
+                  <Switch
+                    id="published"
+                    checked={formData.published}
+                    onCheckedChange={(checked) => setFormData({ ...formData, published: checked })}
+                  />
+                </div>
+                <div className="flex gap-2">
+                  <Button type="submit" className="flex-1">
+                    {editingPost ? "Mettre à jour" : "Créer"}
+                  </Button>
+                  <Button type="button" variant="outline" onClick={resetForm}>
+                    Annuler
+                  </Button>
+                </div>
+              </div>
+
+              <div className="bg-card rounded-xl shadow-card p-4">
+                <ImageUploader
+                  value={formData.featured_image}
+                  onChange={(url) => setFormData({ ...formData, featured_image: url })}
+                />
+              </div>
+
+              <SeoFields
+                seoTitle={formData.seo_title}
+                metaDescription={formData.meta_description}
+                slug={formData.slug}
+                focusKeyphrase={formData.focus_keyphrase}
+                onSeoTitleChange={(value) => setFormData({ ...formData, seo_title: value })}
+                onMetaDescriptionChange={(value) => setFormData({ ...formData, meta_description: value })}
+                onSlugChange={(value) => setFormData({ ...formData, slug: value })}
+                onFocusKeyphraseChange={(value) => setFormData({ ...formData, focus_keyphrase: value })}
+              />
+
+              <SeoAnalyzer
+                data={{
+                  title: formData.title,
+                  seoTitle: formData.seo_title,
+                  metaDescription: formData.meta_description,
+                  focusKeyphrase: formData.focus_keyphrase,
+                  content: getPlainTextContent(formData.content),
+                  slug: formData.slug || generateSlug(formData.title)
+                }}
+              />
+            </div>
+          </div>
+        </form>
+      ) : null}
+
+      {!isEditing && (
+        <div className="grid gap-4">
+          {posts.length === 0 ? (
+            <p className="text-muted-foreground text-center py-8">Aucun article pour le moment</p>
+          ) : (
+            posts.map((post) => (
+              <div
+                key={post.id}
+                className="bg-card rounded-xl shadow-card p-4 flex justify-between items-center"
+              >
+                <div className="flex items-center gap-4">
+                  {post.featured_image && (
+                    <img 
+                      src={post.featured_image} 
+                      alt={post.title}
+                      className="w-16 h-16 object-cover rounded-lg"
+                    />
+                  )}
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className={`px-2 py-0.5 rounded text-xs ${post.published ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"}`}>
+                        {post.published ? "Publié" : "Brouillon"}
+                      </span>
+                      <span className="text-xs text-muted-foreground">{post.category}</span>
+                      {post.focus_keyphrase && (
+                        <span className="text-xs bg-primary/20 text-primary-foreground px-2 py-0.5 rounded">
+                          {post.focus_keyphrase}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-semibold text-foreground">{post.title}</h3>
+                    <p className="text-sm text-muted-foreground">{post.excerpt.substring(0, 100)}...</p>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <Button size="sm" variant="outline" onClick={() => handleEdit(post)}>
+                    <Edit className="w-4 h-4" />
+                  </Button>
+                  <Button size="sm" variant="destructive" onClick={() => handleDelete(post.id)}>
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AdminBlogContent;
