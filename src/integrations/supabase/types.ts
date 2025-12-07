@@ -65,6 +65,57 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_requests: {
+        Row: {
+          city: string | null
+          client_type: string
+          created_at: string
+          department: string | null
+          email: string | null
+          id: string
+          message: string | null
+          name: string
+          nuisible: string
+          phone: string
+          profession: string | null
+          source: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          city?: string | null
+          client_type?: string
+          created_at?: string
+          department?: string | null
+          email?: string | null
+          id?: string
+          message?: string | null
+          name: string
+          nuisible: string
+          phone: string
+          profession?: string | null
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          city?: string | null
+          client_type?: string
+          created_at?: string
+          department?: string | null
+          email?: string | null
+          id?: string
+          message?: string | null
+          name?: string
+          nuisible?: string
+          phone?: string
+          profession?: string | null
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
