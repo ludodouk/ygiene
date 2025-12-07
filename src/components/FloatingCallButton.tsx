@@ -7,14 +7,15 @@ const FloatingCallButton = () => {
   return (
     <a
       href={phoneLink}
-      className="fixed bottom-6 right-6 z-50 lg:hidden animate-bounce"
+      className="fixed bottom-6 right-6 z-50"
+      aria-label="Appeler maintenant"
     >
       <Button
         variant="cta"
         size="icon"
-        className="w-16 h-16 rounded-full shadow-hover"
+        className="w-14 h-14 md:w-16 md:h-16 rounded-full shadow-hover animate-pulse hover:animate-none hover:scale-110 transition-transform"
       >
-        <Phone className="w-7 h-7" />
+        <Phone className="w-6 h-6 md:w-7 md:h-7" />
       </Button>
     </a>
   );

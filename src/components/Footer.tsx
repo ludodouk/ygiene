@@ -1,4 +1,4 @@
-import { Bug } from "lucide-react";
+import { Bug, Instagram, Facebook, MessageCircle } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 
 const Footer = () => {
@@ -14,9 +14,39 @@ const Footer = () => {
               </div>
               <span className="text-xl font-bold text-background">Hygiène 2000</span>
             </div>
-            <p className="text-background/80 text-sm">
+            <p className="text-background/80 text-sm mb-4">
               Expert en dératisation et désinsectisation en Île-de-France depuis plus de 20 ans.
             </p>
+            {/* Social Icons */}
+            <div className="flex gap-3">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-background/10 hover:bg-primary rounded-full flex items-center justify-center transition-colors group"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-5 h-5 text-background group-hover:text-primary-foreground transition-colors" />
+              </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-background/10 hover:bg-primary rounded-full flex items-center justify-center transition-colors group"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-5 h-5 text-background group-hover:text-primary-foreground transition-colors" />
+              </a>
+              <a
+                href="https://wa.me/33782296754"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-background/10 hover:bg-green-500 rounded-full flex items-center justify-center transition-colors group"
+                aria-label="WhatsApp"
+              >
+                <MessageCircle className="w-5 h-5 text-background group-hover:text-white transition-colors" />
+              </a>
+            </div>
           </div>
 
           {/* Liens Rapides */}
