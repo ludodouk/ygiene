@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { ChevronRight, MapPin, ArrowLeft } from "lucide-react";
+import { ChevronRight, MapPin, ArrowLeft, User, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 
@@ -71,6 +72,9 @@ const InterventionZones = () => {
     name: "",
     phone: "",
     nuisible: "",
+    clientType: "particulier" as "particulier" | "professionnel",
+    profession: "",
+    message: "",
   });
 
   const handleDepartmentClick = (dept: Department) => {
@@ -100,7 +104,16 @@ const InterventionZones = () => {
       toast({
         variant: "destructive",
         title: "Erreur",
-        description: "Veuillez remplir tous les champs.",
+        description: "Veuillez remplir tous les champs obligatoires.",
+      });
+      return;
+    }
+
+    if (formData.clientType === "professionnel" && !formData.profession) {
+      toast({
+        variant: "destructive",
+        title: "Erreur",
+        description: "Veuillez indiquer votre profession.",
       });
       return;
     }
@@ -110,7 +123,7 @@ const InterventionZones = () => {
       description: `Nous vous rappelons rapidement pour une intervention à ${selectedCity}.`,
     });
 
-    setFormData({ name: "", phone: "", nuisible: "" });
+    setFormData({ name: "", phone: "", nuisible: "", clientType: "particulier", profession: "", message: "" });
     setView("departments");
     setSelectedDepartment(null);
     setSelectedCity("");
@@ -242,6 +255,68 @@ const InterventionZones = () => {
                       <SelectItem value="autres">Autres nuisibles</SelectItem>
                     </SelectContent>
                   </Select>
+                </div>
+
+                {/* Client Type Toggle */}
+                <div>
+                  <label className="block text-sm font-bold text-foreground mb-2">
+                    Vous êtes *
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setFormData({ ...formData, clientType: "particulier", profession: "" })}
+                      className={`p-3 rounded-lg border-2 flex items-center justify-center gap-2 transition-all ${
+                        formData.clientType === "particulier"
+                          ? "border-primary bg-primary/10 text-primary font-bold"
+                          : "border-border hover:border-primary/50"
+                      }`}
+                    >
+                      <User className="w-4 h-4" />
+                      Particulier
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFormData({ ...formData, clientType: "professionnel" })}
+                      className={`p-3 rounded-lg border-2 flex items-center justify-center gap-2 transition-all ${
+                        formData.clientType === "professionnel"
+                          ? "border-primary bg-primary/10 text-primary font-bold"
+                          : "border-border hover:border-primary/50"
+                      }`}
+                    >
+                      <Briefcase className="w-4 h-4" />
+                      Professionnel
+                    </button>
+                  </div>
+                </div>
+
+                {/* Profession field (only for professionals) */}
+                {formData.clientType === "professionnel" && (
+                  <div>
+                    <label className="block text-sm font-bold text-foreground mb-2">
+                      Votre profession *
+                    </label>
+                    <Input
+                      type="text"
+                      placeholder="Ex: Restaurant, Hôtel, Boulangerie..."
+                      value={formData.profession}
+                      onChange={(e) => setFormData({ ...formData, profession: e.target.value })}
+                      required
+                    />
+                  </div>
+                )}
+
+                {/* Message field */}
+                <div>
+                  <label className="block text-sm font-bold text-foreground mb-2">
+                    Décrivez votre problème
+                  </label>
+                  <Textarea
+                    placeholder="Expliquez votre situation : depuis quand, où exactement, ampleur du problème..."
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  />
                 </div>
 
                 <Button type="submit" variant="cta" size="lg" className="w-full">
