@@ -13,7 +13,7 @@ const FloatingCallButton = () => {
       <Button
         variant="cta"
         size="icon"
-        className="w-14 h-14 md:w-16 md:h-16 rounded-full shadow-hover animate-pulse hover:animate-none hover:scale-110 transition-transform"
+        className="w-14 h-14 md:w-16 md:h-16 rounded-full shadow-hover hover:scale-110 transition-transform"
       >
         <Phone className="w-6 h-6 md:w-7 md:h-7" />
       </Button>
