@@ -20,7 +20,7 @@ const Footer = () => {
               <span className="text-xl font-bold text-background">Hygiène 2000</span>
             </div>
             <p className="text-background/80 text-sm mb-4">
-              Expert en dératisation et désinsectisation en Île-de-France depuis plus de 20 ans.
+              Expert en dératisation et désinsectisation en Île-de-France depuis plus de 30 ans.
             </p>
             {/* Social Icons */}
             {hasSocialLinks && (
