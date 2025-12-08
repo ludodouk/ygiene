@@ -11,6 +11,7 @@ const Header = () => {
 
   const navLinks = [
     { to: "/", label: "Accueil" },
+    { to: "/zone-intervention", label: "Zone d'intervention" },
     { to: "/services/deratisation", label: "Dératisation" },
     { to: "/services/desinsectisation", label: "Désinsectisation" },
     { to: "/pro", label: "Professionnels" },
