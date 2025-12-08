@@ -11,6 +11,7 @@ import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
+import ZoneIntervention from "./pages/ZoneIntervention";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,6 +24,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/zone-intervention" element={<ZoneIntervention />} />
           <Route path="/services/deratisation" element={<Deratisation />} />
           <Route path="/services/desinsectisation" element={<Desinsectisation />} />
           <Route path="/pro" element={<Professionnels />} />

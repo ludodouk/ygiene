@@ -8,7 +8,6 @@ import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCallButton from "@/components/FloatingCallButton";
-import InterventionZones from "@/components/InterventionZones";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
@@ -468,8 +467,7 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Zone d'Intervention Interactive */}
-      <InterventionZones />
+      <Footer />
 
       <Footer />
       <FloatingCallButton />

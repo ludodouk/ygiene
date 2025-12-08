@@ -52,11 +52,11 @@ const Index = () => {
                 APPELER MAINTENANT ({phoneNumber})
               </Button>
             </a>
-            <a href="#contact">
+            <NavLink to="/contact">
               <Button variant="outline-dark" size="xl" className="w-full sm:w-auto">
                 DEMANDER UN DEVIS
               </Button>
-            </a>
+            </NavLink>
           </div>
         </div>
       </section>
