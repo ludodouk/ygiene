@@ -14,46 +14,47 @@ const Index = () => {
       <Header />
 
       {/* HERO SECTION */}
-      <section className="py-20 px-4">
+      <section className="py-12 md:py-20 px-4">
         <div className="container mx-auto max-w-5xl text-center">
-          <h1 className="text-5xl md:text-7xl font-black text-foreground mb-6 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-foreground mb-4 md:mb-6 leading-tight">
             STOP AUX PROBLÈMES DE{" "}
             <span className="relative inline-block">
               <span className="relative z-10">NUISIBLES</span>
-              <span className="absolute bottom-2 left-0 w-full h-4 bg-primary/30 -rotate-1"></span>
+              <span className="absolute bottom-1 md:bottom-2 left-0 w-full h-2 md:h-4 bg-primary/30 -rotate-1"></span>
             </span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground mb-6 md:mb-8 max-w-3xl mx-auto px-2">
             Dératisation et désinsectisation en Île-de-France. Intervention rapide pour Particuliers et Professionnels.
           </p>
 
           {/* Badges de confiance */}
-          <div className="flex flex-wrap justify-center gap-6 mb-12">
-            <div className="flex items-center gap-2 text-foreground">
-              <CheckCircle className="w-5 h-5 text-primary" />
-              <span className="font-semibold">Devis Gratuit</span>
+          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-6 mb-8 md:mb-12">
+            <div className="flex items-center justify-center gap-2 text-foreground">
+              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+              <span className="font-semibold text-sm sm:text-base">Devis Gratuit</span>
             </div>
-            <div className="flex items-center gap-2 text-foreground">
-              <CheckCircle className="w-5 h-5 text-primary" />
-              <span className="font-semibold">+30 ans d'expérience</span>
+            <div className="flex items-center justify-center gap-2 text-foreground">
+              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+              <span className="font-semibold text-sm sm:text-base">+30 ans d'expérience</span>
             </div>
-            <div className="flex items-center gap-2 text-foreground">
-              <CheckCircle className="w-5 h-5 text-primary" />
-              <span className="font-semibold">Agrée HACCP</span>
+            <div className="flex items-center justify-center gap-2 text-foreground">
+              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+              <span className="font-semibold text-sm sm:text-base">Agrée HACCP</span>
             </div>
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href={phoneLink}>
-              <Button variant="cta" size="xl" className="w-full sm:w-auto">
-                <Phone className="w-6 h-6" />
-                APPELER MAINTENANT ({phoneNumber})
+          <div className="flex flex-col gap-3 sm:gap-4 justify-center items-center px-2">
+            <a href={phoneLink} className="w-full sm:w-auto">
+              <Button variant="cta" size="lg" className="w-full sm:w-auto text-sm sm:text-base px-4 sm:px-6 py-3 sm:py-4">
+                <Phone className="w-5 h-5 sm:w-6 sm:h-6" />
+                <span className="hidden sm:inline">APPELER MAINTENANT ({phoneNumber})</span>
+                <span className="sm:hidden">APPELER ({phoneNumber})</span>
               </Button>
             </a>
-            <NavLink to="/contact">
-              <Button variant="outline-dark" size="xl" className="w-full sm:w-auto">
+            <NavLink to="/contact" className="w-full sm:w-auto">
+              <Button variant="outline-dark" size="lg" className="w-full sm:w-auto text-sm sm:text-base px-4 sm:px-6 py-3 sm:py-4">
                 DEMANDER UN DEVIS
               </Button>
             </NavLink>
@@ -62,12 +63,12 @@ const Index = () => {
       </section>
 
       {/* SECTION SERVICES */}
-      <section className="py-20 px-4 bg-gray-section">
+      <section className="py-12 md:py-20 px-4 bg-gray-section">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="text-4xl font-black text-center text-foreground mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-center text-foreground mb-8 md:mb-12">
             NOS SERVICES
           </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
             {/* Carte 1: RONGEURS */}
             <NavLink to="/services/deratisation" className="block">
               <div className="bg-card rounded-xl shadow-card hover:shadow-hover transition-all duration-300 p-8 border-t-4 border-primary h-full">
@@ -174,12 +175,12 @@ const Index = () => {
       </section>
 
       {/* SECTION POURQUOI NOUS */}
-      <section className="py-20 px-4">
+      <section className="py-12 md:py-20 px-4">
         <div className="container mx-auto max-w-5xl">
-          <h2 className="text-4xl font-black text-center text-foreground mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-center text-foreground mb-8 md:mb-12">
             POURQUOI HYGIÈNE 2000 ?
           </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
             <div className="text-center">
               <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle className="w-10 h-10 text-primary" />
@@ -212,17 +213,17 @@ const Index = () => {
       </section>
 
       {/* BANDEAU URGENCE */}
-      <section className="py-16 px-4 bg-primary">
+      <section className="py-10 md:py-16 px-4 bg-primary">
         <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl md:text-4xl font-black text-primary-foreground mb-6">
+          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black text-primary-foreground mb-4 md:mb-6">
             UNE URGENCE EN ÎLE-DE-FRANCE ?
           </h2>
           <a href={phoneLink} className="inline-block">
-            <div className="text-5xl md:text-7xl font-black text-primary-foreground hover:scale-105 transition-transform duration-300 cursor-pointer">
+            <div className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-primary-foreground hover:scale-105 transition-transform duration-300 cursor-pointer">
               {phoneNumber}
             </div>
           </a>
-          <p className="text-xl text-primary-foreground/90 mt-6 font-medium">
+          <p className="text-base sm:text-lg md:text-xl text-primary-foreground/90 mt-4 md:mt-6 font-medium">
             Intervention rapide 7j/7
           </p>
         </div>
