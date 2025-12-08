@@ -468,8 +468,6 @@ const Contact = () => {
       </section>
 
       <Footer />
-
-      <Footer />
       <FloatingCallButton />
     </div>
   );
