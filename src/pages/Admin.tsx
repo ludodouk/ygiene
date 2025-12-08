@@ -6,9 +6,10 @@ import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LogOut, FileText, MessageSquare, ShieldAlert } from "lucide-react";
+import { LogOut, FileText, MessageSquare, ShieldAlert, Share2 } from "lucide-react";
 import AdminBlogContent from "@/components/admin/AdminBlogContent";
 import AdminContactRequests from "@/components/admin/AdminContactRequests";
+import AdminSocialMedia from "@/components/admin/AdminSocialMedia";
 
 const Admin = () => {
   const [loading, setLoading] = useState(true);
@@ -126,6 +127,10 @@ const Admin = () => {
                 <MessageSquare className="w-4 h-4" />
                 Demandes de contact
               </TabsTrigger>
+              <TabsTrigger value="social" className="flex items-center gap-2 px-6">
+                <Share2 className="w-4 h-4" />
+                Réseaux sociaux
+              </TabsTrigger>
             </TabsList>
             
             <TabsContent value="blog">
@@ -134,6 +139,10 @@ const Admin = () => {
             
             <TabsContent value="contacts">
               <AdminContactRequests />
+            </TabsContent>
+
+            <TabsContent value="social">
+              <AdminSocialMedia />
             </TabsContent>
           </Tabs>
         </div>
