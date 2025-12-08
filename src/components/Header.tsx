@@ -21,10 +21,10 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-background border-b border-border shadow-sm">
-      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+      <div className="container mx-auto px-3 sm:px-4 h-16 sm:h-20 flex items-center justify-between">
         {/* Logo */}
         <NavLink to="/" className="flex items-center hover:opacity-80 transition-opacity">
-          <img src={logo} alt="Hygiène 2000 - Expert en dératisation et désinsectisation" className="h-16 w-auto" />
+          <img src={logo} alt="Hygiène 2000 - Expert en dératisation et désinsectisation" className="h-10 sm:h-14 md:h-16 w-auto" />
         </NavLink>
 
         {/* Desktop Navigation */}

@@ -8,9 +8,9 @@ const Footer = () => {
   const hasSocialLinks = settings.instagram_url || settings.facebook_url || settings.whatsapp_number || settings.tiktok_url || settings.linkedin_url;
 
   return (
-    <footer className="py-12 px-4 bg-foreground">
+    <footer className="py-8 md:py-12 px-4 bg-foreground">
       <div className="container mx-auto max-w-6xl">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 mb-6 md:mb-8">
           {/* Logo & Description */}
           <div>
             <div className="flex items-center gap-3 mb-4">

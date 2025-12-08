@@ -153,16 +153,16 @@ const Contact = () => {
       <Header />
 
       {/* Hero Section */}
-      <section className="py-16 px-4 bg-gray-section">
+      <section className="py-10 md:py-16 px-4 bg-gray-section">
         <div className="container mx-auto max-w-5xl text-center">
-          <h1 className="text-5xl md:text-6xl font-black text-foreground mb-6 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-foreground mb-4 md:mb-6 leading-tight">
             CONTACTEZ{" "}
             <span className="relative inline-block">
               <span className="relative z-10">HYGIÈNE 2000</span>
-              <span className="absolute bottom-2 left-0 w-full h-4 bg-primary/30 -rotate-1"></span>
+              <span className="absolute bottom-1 md:bottom-2 left-0 w-full h-2 md:h-4 bg-primary/30 -rotate-1"></span>
             </span>
           </h1>
-          <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 md:mb-8 max-w-3xl mx-auto px-2">
             Une urgence ? Besoin d'un devis gratuit ? Nous sommes à votre écoute 7j/7.
             Réponse rapide garantie.
           </p>
@@ -170,12 +170,12 @@ const Contact = () => {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 px-4">
+      <section className="py-12 md:py-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
             {/* Formulaire */}
             <div>
-              <h2 className="text-3xl font-black text-foreground mb-6">
+              <h2 className="text-2xl sm:text-3xl font-black text-foreground mb-4 md:mb-6">
                 DEMANDER UN DEVIS GRATUIT
               </h2>
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -394,19 +394,19 @@ const Contact = () => {
 
             {/* Infos de Contact */}
             <div>
-              <h2 className="text-3xl font-black text-foreground mb-6">
+              <h2 className="text-2xl sm:text-3xl font-black text-foreground mb-4 md:mb-6">
                 APPELEZ-NOUS DIRECTEMENT
               </h2>
 
               {/* Téléphone */}
-              <div className="bg-primary rounded-xl p-8 mb-6 text-center">
-                <Phone className="w-12 h-12 text-primary-foreground mx-auto mb-4" />
+              <div className="bg-primary rounded-xl p-6 md:p-8 mb-4 md:mb-6 text-center">
+                <Phone className="w-10 h-10 md:w-12 md:h-12 text-primary-foreground mx-auto mb-3 md:mb-4" />
                 <a href={phoneLink} className="block">
-                  <div className="text-4xl md:text-5xl font-black text-primary-foreground hover:scale-105 transition-transform duration-300 cursor-pointer">
+                  <div className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-primary-foreground hover:scale-105 transition-transform duration-300 cursor-pointer">
                     {phoneNumber}
                   </div>
                 </a>
-                <p className="text-primary-foreground/90 mt-4 font-medium">
+                <p className="text-primary-foreground/90 mt-3 md:mt-4 font-medium text-sm md:text-base">
                   Cliquez pour appeler
                 </p>
               </div>
