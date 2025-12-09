@@ -118,6 +118,7 @@ const Footer = () => {
             <h3 className="text-background font-bold mb-4">Contact</h3>
             <div className="text-background/80 text-sm space-y-2">
               <p>📞 07 82 29 67 54</p>
+              <p>📧 hygiène2000jl2n@gmail.com</p>
               <p>📍 Toute l'Île-de-France</p>
               <p>🕐 7j/7 - Intervention rapide</p>
             </div>
