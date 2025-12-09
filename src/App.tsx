@@ -14,12 +14,14 @@ import Admin from "./pages/Admin";
 import ZoneIntervention from "./pages/ZoneIntervention";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
+import GlobalStructuredData from "./components/GlobalStructuredData";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
+      <GlobalStructuredData />
       <Toaster />
       <Sonner />
       <BrowserRouter>
