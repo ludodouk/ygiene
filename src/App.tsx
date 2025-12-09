@@ -9,6 +9,7 @@ import Desinsectisation from "./pages/Desinsectisation";
 import Professionnels from "./pages/Professionnels";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import ZoneIntervention from "./pages/ZoneIntervention";
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/services/desinsectisation" element={<Desinsectisation />} />
           <Route path="/pro" element={<Professionnels />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/blog" element={<Navigate to="/admin" replace />} />
