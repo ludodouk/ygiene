@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Calendar, User, ArrowRight } from "lucide-react";
-import { NavLink } from "@/components/NavLink";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCallButton from "@/components/FloatingCallButton";
@@ -74,37 +74,40 @@ const Blog = () => {
           ) : (
             <div className="grid md:grid-cols-2 gap-8">
               {posts.map((post) => (
-                <article 
+                <Link 
                   key={post.id}
-                  className="bg-card rounded-xl shadow-card hover:shadow-hover transition-all duration-300 overflow-hidden border-t-4 border-primary group"
+                  to={`/blog/${post.slug}`}
+                  className="block"
                 >
-                  <div className="p-6">
-                    <span className="inline-block bg-primary/10 text-primary text-sm font-medium px-3 py-1 rounded-full mb-4">
-                      {post.category}
-                    </span>
-                    <h2 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                      {post.title}
-                    </h2>
-                    <p className="text-muted-foreground mb-4">
-                      {post.excerpt}
-                    </p>
-                    <div className="flex items-center justify-between text-sm text-muted-foreground">
-                      <div className="flex items-center gap-4">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          {formatDate(post.created_at)}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <User className="w-4 h-4" />
-                          {post.author}
+                  <article className="bg-card rounded-xl shadow-card hover:shadow-hover transition-all duration-300 overflow-hidden border-t-4 border-primary group h-full">
+                    <div className="p-6">
+                      <span className="inline-block bg-primary/10 text-primary text-sm font-medium px-3 py-1 rounded-full mb-4">
+                        {post.category}
+                      </span>
+                      <h2 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                        {post.title}
+                      </h2>
+                      <p className="text-muted-foreground mb-4">
+                        {post.excerpt}
+                      </p>
+                      <div className="flex items-center justify-between text-sm text-muted-foreground">
+                        <div className="flex items-center gap-4">
+                          <span className="flex items-center gap-1">
+                            <Calendar className="w-4 h-4" />
+                            {formatDate(post.created_at)}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <User className="w-4 h-4" />
+                            {post.author}
+                          </span>
+                        </div>
+                        <span className="flex items-center gap-1 text-primary font-medium group-hover:gap-2 transition-all">
+                          Lire <ArrowRight className="w-4 h-4" />
                         </span>
                       </div>
-                      <span className="flex items-center gap-1 text-primary font-medium group-hover:gap-2 transition-all">
-                        Lire <ArrowRight className="w-4 h-4" />
-                      </span>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </Link>
               ))}
             </div>
           )}
