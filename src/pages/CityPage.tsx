@@ -78,7 +78,7 @@ const CityPage = () => {
             {[
               { icon: MousePointer, title: `Dératisation à ${city.name}`, text: s.serviceDeratisation },
               { icon: Bug, title: `Désinsectisation à ${city.name}`, text: s.serviceDesinsectisation },
-              { icon: Spray, title: `Désinfection à ${city.name}`, text: s.serviceDesinfection },
+              { icon: SprayCan, title: `Désinfection à ${city.name}`, text: s.serviceDesinfection },
               { icon: Bird, title: `Dépigeonnisation à ${city.name}`, text: s.serviceDepigeonnisation },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title} className="bg-card rounded-xl shadow-card p-6">
