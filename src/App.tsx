@@ -13,6 +13,8 @@ import BlogPost from "./pages/BlogPost";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import ZoneIntervention from "./pages/ZoneIntervention";
+import DepartmentPage from "./pages/DepartmentPage";
+import CityPage from "./pages/CityPage";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
 import GlobalStructuredData from "./components/GlobalStructuredData";
@@ -30,6 +32,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/zone-intervention" element={<ZoneIntervention />} />
+          <Route path="/zone-intervention/:deptSlug" element={<DepartmentPage />} />
+          <Route path="/zone-intervention/:deptSlug/:citySlug" element={<CityPage />} />
           <Route path="/services/deratisation" element={<Deratisation />} />
           <Route path="/services/desinsectisation" element={<Desinsectisation />} />
           <Route path="/pro" element={<Professionnels />} />
