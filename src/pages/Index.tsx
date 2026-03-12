@@ -1,4 +1,5 @@
 import { Phone, MousePointer, Bug, Building2, CheckCircle, ArrowRight } from "lucide-react";
+import GoogleMap from "@/components/GoogleMap";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
 import Header from "@/components/Header";
