@@ -1,4 +1,5 @@
 import { Phone, Mail, MapPin, Clock, User, Briefcase, Shield, Bot } from "lucide-react";
+import GoogleMap from "@/components/GoogleMap";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
