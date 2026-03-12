@@ -1,4 +1,5 @@
 import { Phone, MousePointer, Bug, Building2, CheckCircle, ArrowRight } from "lucide-react";
+import GoogleMap from "@/components/GoogleMap";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
 import Header from "@/components/Header";
@@ -209,6 +210,19 @@ const Index = () => {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* SECTION CARTE */}
+      <section className="py-12 md:py-20 px-4 bg-gray-section">
+        <div className="container mx-auto max-w-5xl">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-center text-foreground mb-8 md:mb-12">
+            ZONE D'INTERVENTION
+          </h2>
+          <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Nous intervenons dans toute l'Île-de-France : Paris, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne, Essonne, Yvelines, Val-d'Oise et Seine-et-Marne.
+          </p>
+          <GoogleMap />
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import { Phone, Mail, MapPin, Clock, User, Briefcase, Shield, Bot } from "lucide-react";
+import GoogleMap from "@/components/GoogleMap";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -447,7 +448,13 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Urgence */}
+               {/* Google Maps */}
+              <div className="mt-8">
+                <h3 className="text-xl font-bold text-foreground mb-3">📍 NOTRE ZONE D'INTERVENTION</h3>
+                <GoogleMap />
+              </div>
+
+               {/* Urgence */}
               <div className="mt-8 bg-destructive/10 rounded-xl p-6 border-l-4 border-destructive">
                 <h3 className="text-xl font-bold text-foreground mb-3">
                   🚨 URGENCE ?
