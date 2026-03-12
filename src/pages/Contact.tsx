@@ -447,7 +447,13 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Urgence */}
+               {/* Google Maps */}
+              <div className="mt-8">
+                <h3 className="text-xl font-bold text-foreground mb-3">📍 NOTRE ZONE D'INTERVENTION</h3>
+                <GoogleMap />
+              </div>
+
+               {/* Urgence */}
               <div className="mt-8 bg-destructive/10 rounded-xl p-6 border-l-4 border-destructive">
                 <h3 className="text-xl font-bold text-foreground mb-3">
                   🚨 URGENCE ?
