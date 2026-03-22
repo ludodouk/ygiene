@@ -487,7 +487,7 @@ export const citiesData: Record<string, CityData> = {
       clientParticuliers: "Propriétaire ou locataire à Versailles, vous constatez la présence de rongeurs, d'insectes ou de pigeons dans votre logement ? Hygiène 2000 intervient avec des méthodes respectueuses de votre habitat. Que vous viviez dans un hôtel particulier du quartier Saint-Louis, un pavillon des Prés-aux-Bois ou un appartement en centre-ville, nos techniciens adaptent leur intervention à l'architecture de votre logement. Diagnostic et devis gratuits à Versailles. Appelez le 07 82 29 67 54.",
       trustSection: "Hygiène 2000 est reconnu à Versailles et dans les Yvelines pour son expertise technique et son respect du patrimoine. Plus de 30 ans d'expérience, 5.0/5 sur Google, et la confiance de syndics, hôteliers et particuliers versaillais. Nos interventions allient efficacité et discrétion, dans le respect des bâtiments qui font la richesse architecturale de Versailles. Disponibles 24h/24, 7j/7."
     }
-  }
+  },
 
   // === VILLES GÉNÉRÉES AUTOMATIQUEMENT ===
   "paris-1er": {
