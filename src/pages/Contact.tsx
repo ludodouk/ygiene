@@ -70,6 +70,17 @@ const Contact = () => {
       return;
     }
 
+    // Vérification mathématique anti-spam
+    if (parseInt(mathAnswer) !== mathChallenge.answer) {
+      setErrors({ mathAnswer: "Réponse incorrecte, veuillez vérifier le calcul." });
+      toast({
+        variant: "destructive",
+        title: "Erreur",
+        description: "La vérification anti-spam a échoué. Veuillez résoudre le calcul.",
+      });
+      return;
+    }
+
     // Validation avec Zod
     const validation = contactSchema.safeParse(formData);
     
