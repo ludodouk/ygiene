@@ -166,6 +166,72 @@ const CityCallbackForm = ({ city }: CityCallbackFormProps) => {
             <Textarea placeholder="Expliquez votre situation : depuis quand, où exactement, ampleur du problème..." rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} />
           </div>
 
+          {/* Anti-robot checkbox */}
+          <div className="bg-primary/5 rounded-lg p-4 border-2 border-primary/20">
+            <div className="flex items-center gap-3">
+              <Checkbox
+                id={`notRobot-${city.slug}`}
+                checked={formData.notRobot}
+                onCheckedChange={(checked) => setFormData({ ...formData, notRobot: checked as boolean })}
+                className="h-6 w-6"
+              />
+              <label htmlFor={`notRobot-${city.slug}`} className="text-sm font-medium text-foreground cursor-pointer flex items-center gap-2">
+                <Bot className="w-5 h-5 text-primary" />
+                Je ne suis pas un robot *
+              </label>
+            </div>
+          </div>
+
+          {/* Défi mathématique anti-spam */}
+          <div className="bg-primary/5 rounded-lg p-4 border-2 border-primary/20">
+            <label className="block text-sm font-bold text-foreground mb-2">
+              Vérification anti-spam : combien font {mathChallenge.a} + {mathChallenge.b} ? *
+            </label>
+            <Input
+              type="text"
+              inputMode="numeric"
+              placeholder="Entrez la réponse"
+              value={mathAnswer}
+              onChange={(e) => setMathAnswer(e.target.value)}
+              maxLength={3}
+              autoComplete="off"
+            />
+          </div>
+
+          {/* RGPD Consent */}
+          <div className="bg-muted/50 rounded-lg p-4 border border-border">
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id={`rgpdConsent-${city.slug}`}
+                checked={formData.rgpdConsent}
+                onCheckedChange={(checked) => setFormData({ ...formData, rgpdConsent: checked as boolean })}
+              />
+              <div className="flex-1">
+                <label htmlFor={`rgpdConsent-${city.slug}`} className="text-sm text-foreground cursor-pointer">
+                  J'accepte que mes données personnelles soient collectées et traitées par Hygiène 2000 
+                  dans le but de répondre à ma demande. *
+                </label>
+                <p className="text-xs text-muted-foreground mt-2 flex items-start gap-1">
+                  <Shield className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                  Conformément au RGPD, vos données sont conservées pendant 3 ans maximum et ne sont 
+                  jamais transmises à des tiers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Honeypot invisible */}
+          <div className="absolute -left-[9999px]" aria-hidden="true">
+            <Input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
+          </div>
+
           <Button type="submit" variant="cta" size="lg" className="w-full" disabled={loading}>
             {loading ? "ENVOI EN COURS..." : "DEMANDER À ÊTRE RAPPELÉ"}
           </Button>
