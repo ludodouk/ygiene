@@ -16,6 +16,9 @@ interface CityCallbackFormProps {
 const CityCallbackForm = ({ city }: CityCallbackFormProps) => {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [mathChallenge, setMathChallenge] = useState({ a: 0, b: 0, answer: 0 });
+  const [mathAnswer, setMathAnswer] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -23,10 +26,38 @@ const CityCallbackForm = ({ city }: CityCallbackFormProps) => {
     clientType: "particulier" as "particulier" | "professionnel",
     profession: "",
     message: "",
+    rgpdConsent: false,
+    notRobot: false,
   });
+
+  useEffect(() => {
+    const a = Math.floor(Math.random() * 10) + 1;
+    const b = Math.floor(Math.random() * 10) + 1;
+    setMathChallenge({ a, b, answer: a + b });
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (honeypot) {
+      toast({ title: "Demande envoyée !", description: `Nous vous rappelons rapidement pour une intervention à ${city.name}.` });
+      return;
+    }
+
+    if (!formData.notRobot) {
+      toast({ variant: "destructive", title: "Erreur", description: "Veuillez confirmer que vous n'êtes pas un robot." });
+      return;
+    }
+
+    if (parseInt(mathAnswer) !== mathChallenge.answer) {
+      toast({ variant: "destructive", title: "Erreur", description: "La vérification anti-spam est incorrecte." });
+      return;
+    }
+
+    if (!formData.rgpdConsent) {
+      toast({ variant: "destructive", title: "Erreur", description: "Vous devez accepter la politique de confidentialité." });
+      return;
+    }
 
     if (!formData.name || !formData.phone || !formData.nuisible) {
       toast({ variant: "destructive", title: "Erreur", description: "Veuillez remplir tous les champs obligatoires." });
@@ -55,7 +86,11 @@ const CityCallbackForm = ({ city }: CityCallbackFormProps) => {
       if (error) throw error;
 
       toast({ title: "Demande envoyée !", description: `Nous vous rappelons rapidement pour une intervention à ${city.name}.` });
-      setFormData({ name: "", phone: "", nuisible: "", clientType: "particulier", profession: "", message: "" });
+      setFormData({ name: "", phone: "", nuisible: "", clientType: "particulier", profession: "", message: "", rgpdConsent: false, notRobot: false });
+      setMathAnswer("");
+      const a = Math.floor(Math.random() * 10) + 1;
+      const b = Math.floor(Math.random() * 10) + 1;
+      setMathChallenge({ a, b, answer: a + b });
     } catch {
       toast({ variant: "destructive", title: "Erreur", description: "Une erreur est survenue. Veuillez réessayer ou appeler le 07 82 29 67 54." });
     } finally {
