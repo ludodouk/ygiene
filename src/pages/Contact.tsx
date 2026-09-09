@@ -9,7 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCallButton from "@/components/FloatingCallButton";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
 
@@ -34,6 +34,8 @@ const Contact = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState(""); // Champ invisible anti-bot
+  const [mathChallenge, setMathChallenge] = useState({ a: 0, b: 0, answer: 0 });
+  const [mathAnswer, setMathAnswer] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -48,6 +50,12 @@ const Contact = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  useEffect(() => {
+    const a = Math.floor(Math.random() * 10) + 1;
+    const b = Math.floor(Math.random() * 10) + 1;
+    setMathChallenge({ a, b, answer: a + b });
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
@@ -58,6 +66,17 @@ const Contact = () => {
       toast({
         title: "Demande envoyée !",
         description: "Nous vous recontacterons dans les plus brefs délais.",
+      });
+      return;
+    }
+
+    // Vérification mathématique anti-spam
+    if (parseInt(mathAnswer) !== mathChallenge.answer) {
+      setErrors({ mathAnswer: "Réponse incorrecte, veuillez vérifier le calcul." });
+      toast({
+        variant: "destructive",
+        title: "Erreur",
+        description: "La vérification anti-spam a échoué. Veuillez résoudre le calcul.",
       });
       return;
     }
@@ -129,6 +148,10 @@ const Contact = () => {
         rgpdConsent: false,
         notRobot: false,
       });
+      setMathAnswer("");
+      const a = Math.floor(Math.random() * 10) + 1;
+      const b = Math.floor(Math.random() * 10) + 1;
+      setMathChallenge({ a, b, answer: a + b });
     } catch (error) {
       console.error("Erreur lors de l'envoi:", error);
       toast({
@@ -338,6 +361,29 @@ const Contact = () => {
                     </label>
                   </div>
                   {errors.notRobot && <p className="text-sm text-destructive mt-2">{errors.notRobot}</p>}
+                </div>
+
+                {/* Défi mathématique anti-spam */}
+                <div className="bg-primary/5 rounded-lg p-4 border-2 border-primary/20">
+                  <label className="block text-sm font-bold text-foreground mb-2">
+                    Vérification anti-spam : combien font {mathChallenge.a} + {mathChallenge.b} ? *
+                  </label>
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="Entrez la réponse"
+                    value={mathAnswer}
+                    onChange={(e) => {
+                      setMathAnswer(e.target.value);
+                      if (errors.mathAnswer) {
+                        setErrors(prev => ({ ...prev, mathAnswer: "" }));
+                      }
+                    }}
+                    className={errors.mathAnswer ? "border-destructive" : ""}
+                    maxLength={3}
+                    autoComplete="off"
+                  />
+                  {errors.mathAnswer && <p className="text-sm text-destructive mt-2">{errors.mathAnswer}</p>}
                 </div>
 
                 {/* Honeypot invisible - les bots remplissent ce champ */}
