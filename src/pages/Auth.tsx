@@ -71,6 +71,36 @@ const Auth = () => {
     }
   };
 
+  const handleForgotPassword = async () => {
+    if (!email) {
+      toast({
+        variant: "destructive",
+        title: "Email requis",
+        description: "Saisissez votre adresse email pour recevoir le lien de réinitialisation.",
+      });
+      return;
+    }
+    setIsLoading(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (error) throw error;
+      toast({
+        title: "Email envoyé",
+        description: "Si un compte existe avec cette adresse, vous recevrez un email de réinitialisation.",
+      });
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Erreur",
+        description: error.message,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -113,6 +143,19 @@ const Auth = () => {
               </Button>
             </form>
             
+            {!isSignUp && (
+              <p className="text-center text-sm mt-4">
+                <button
+                  type="button"
+                  onClick={handleForgotPassword}
+                  disabled={isLoading}
+                  className="text-primary hover:underline"
+                >
+                  Mot de passe oublié ?
+                </button>
+              </p>
+            )}
+
             <p className="text-center text-sm text-muted-foreground mt-4">
               {isSignUp ? "Déjà un compte ?" : "Pas encore de compte ?"}{" "}
               <button
