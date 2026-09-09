@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { MapPin, User, Briefcase } from "lucide-react";
+import { useState, useEffect } from "react";
+import { MapPin, User, Briefcase, Bot, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CityData } from "@/data/cities-data";
