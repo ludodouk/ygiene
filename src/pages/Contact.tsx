@@ -34,6 +34,8 @@ const Contact = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState(""); // Champ invisible anti-bot
+  const [mathChallenge, setMathChallenge] = useState({ a: 0, b: 0, answer: 0 });
+  const [mathAnswer, setMathAnswer] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -47,6 +49,12 @@ const Contact = () => {
     notRobot: false,
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const a = Math.floor(Math.random() * 10) + 1;
+    const b = Math.floor(Math.random() * 10) + 1;
+    setMathChallenge({ a, b, answer: a + b });
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
