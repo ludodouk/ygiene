@@ -148,6 +148,10 @@ const Contact = () => {
         rgpdConsent: false,
         notRobot: false,
       });
+      setMathAnswer("");
+      const a = Math.floor(Math.random() * 10) + 1;
+      const b = Math.floor(Math.random() * 10) + 1;
+      setMathChallenge({ a, b, answer: a + b });
     } catch (error) {
       console.error("Erreur lors de l'envoi:", error);
       toast({
