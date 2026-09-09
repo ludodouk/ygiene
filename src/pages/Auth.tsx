@@ -143,6 +143,19 @@ const Auth = () => {
               </Button>
             </form>
             
+            {!isSignUp && (
+              <p className="text-center text-sm mt-4">
+                <button
+                  type="button"
+                  onClick={handleForgotPassword}
+                  disabled={isLoading}
+                  className="text-primary hover:underline"
+                >
+                  Mot de passe oublié ?
+                </button>
+              </p>
+            )}
+
             <p className="text-center text-sm text-muted-foreground mt-4">
               {isSignUp ? "Déjà un compte ?" : "Pas encore de compte ?"}{" "}
               <button
