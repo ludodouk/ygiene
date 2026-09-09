@@ -363,6 +363,29 @@ const Contact = () => {
                   {errors.notRobot && <p className="text-sm text-destructive mt-2">{errors.notRobot}</p>}
                 </div>
 
+                {/* Défi mathématique anti-spam */}
+                <div className="bg-primary/5 rounded-lg p-4 border-2 border-primary/20">
+                  <label className="block text-sm font-bold text-foreground mb-2">
+                    Vérification anti-spam : combien font {mathChallenge.a} + {mathChallenge.b} ? *
+                  </label>
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="Entrez la réponse"
+                    value={mathAnswer}
+                    onChange={(e) => {
+                      setMathAnswer(e.target.value);
+                      if (errors.mathAnswer) {
+                        setErrors(prev => ({ ...prev, mathAnswer: "" }));
+                      }
+                    }}
+                    className={errors.mathAnswer ? "border-destructive" : ""}
+                    maxLength={3}
+                    autoComplete="off"
+                  />
+                  {errors.mathAnswer && <p className="text-sm text-destructive mt-2">{errors.mathAnswer}</p>}
+                </div>
+
                 {/* Honeypot invisible - les bots remplissent ce champ */}
                 <div className="absolute -left-[9999px]" aria-hidden="true">
                   <Input
